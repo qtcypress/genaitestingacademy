@@ -53,7 +53,7 @@ ranks. Delete the ones with no visible demand rather than writing them; a page
 answering a question nobody asks costs the same to write and earns nothing. Move
 a line above this divider once you have confirmed it.
 
-TODO | faq | How do I test a text-to-SQL or natural-language-to-query feature? | A rare case where correctness IS checkable: execute both queries and compare result sets rather than comparing SQL strings. Also the destructive-query refusal.
+OPEN | faq | How do I test a text-to-SQL or natural-language-to-query feature? | A rare case where correctness IS checkable: execute both queries and compare result sets rather than comparing SQL strings. Also the destructive-query refusal.
 TODO | faq | What should an AI feature's acceptance criteria look like in a user story? | The three-band structure — must, must not, should — written as something a product owner and a tester can both sign.
 TODO | faq | How do I test a chatbot that is supposed to refuse things? | Refusal testing as a first-class case: over-refusal is a defect too, and the measure is a paired suite of should-answer and should-refuse prompts.
 TODO | faq | What is a regression test for a prompt, and how often does it break? | Why model version changes break suites that have not been touched, and pinning versions so a release is attributable.

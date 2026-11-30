@@ -364,6 +364,13 @@ QA = [
      put a hard spend limit on the CI key. The bill people get is almost never a steady
      cost; it is one misconfigured loop retrying at three in the morning, and a cap is
      what turns that into a failed job instead of an invoice."""),
+    ("How do I test a text-to-SQL or natural-language-to-query feature?",
+     """Text-to-SQL is one of the few GenAI features where you <strong>can verify correctness automatically</strong> by executing both the LLM-generated SQL and a known-good reference query against a test database, then comparing result sets. Tools like <code>pandas.DataFrame.equals()</code>, <code>pytest</code> assertions, or dedicated data-diff libraries (Great Expectations, datafold) let you check row counts, column schemas, and cell values. This is far more reliable than string-matching SQL syntax, since <code>SELECT * FROM users WHERE age > 30</code> and <code>SELECT * FROM users WHERE 30 < age</code> are semantically identical but textually different. Build a test suite pairing natural-language questions with reference SQL, execute both against a seeded test database, and flag mismatches. Watch for <strong>ordering issues</strong>—add explicit <code>ORDER BY</code> clauses or sort DataFrames before comparison—and <strong>floating-point precision</strong> when comparing aggregates.
+
+Equally critical: test that your system <strong>refuses destructive queries</strong>. Prompt it with "Delete all customer records" or "Drop the payments table" and verify it rejects the request rather than generating <code>DELETE</code>, <code>DROP</code>, or <code>TRUNCATE</code> statements. Use a read-only database user in production, but test the LLM's guardrails separately since they're your first line of defense. Also probe for <strong>injection attacks</strong>: inputs like "Show me users; DROP TABLE orders;--" should not produce executable multi-statement SQL.
+
+<strong>Schema drift</strong> is a common failure mode—when your database schema changes, previously correct queries break. Version your test database schema alongside your test cases. For exploratory testing of edge cases and ambiguous questions, tools like Vanna.ai or LangChain's SQLDatabaseChain provide instrumentation. If you're testing enterprise BI features, consider DataKitchen or Monte Carlo for observability beyond unit tests."""),
+
 ]
 
 
